@@ -4,10 +4,7 @@ import halima.idouaksim.orderservice.models.Product;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
-@FeignClient(
-        name = "inventory-service",
-        url = "${inventory.service.url}"
-)
+@FeignClient(name = "inventory-service")
 public interface InventoryRestClient {
 
     @GetMapping("/query/products/{id}")

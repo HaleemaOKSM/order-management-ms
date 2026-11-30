@@ -4,10 +4,7 @@ import halima.idouaksim.orderservice.models.Customer;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
-@FeignClient(
-        name = "customer-service",
-        url = "${customer.service.url}"
-)
+@FeignClient(name = "customer-service")
 public interface CustomerRestClient {
 
     @GetMapping("/query/customers/{id}")
