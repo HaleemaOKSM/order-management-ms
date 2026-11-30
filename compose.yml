@@ -1,36 +1,41 @@
 services:
+
   axonserver:
-    image: 'axoniq/axonserver:latest'
+    image: axoniq/axonserver:2024.1.0
+    container_name: axonserver-orders
+    hostname: axonserver
     environment:
-      - 'AXONIQ_AXONSERVER_STANDALONE=TRUE'
+      AXONIQ_AXONSERVER_STANDALONE: "true"
     ports:
-      - '8024:8024'
-      - '8124:8124'
+      - "8024:8024"
+      - "8124:8124"
+    volumes:
+      - axon_data_v2:/axonserver/data
+      - axon_events_v2:/axonserver/events
+      - axon_config_v2:/axonserver/config
     networks:
       - orders-net
 
   mysql:
-    image: 'mysql:8.0'
+    image: mysql:8.0
     container_name: mysql-orders
     environment:
       MYSQL_ROOT_PASSWORD: "1234"
+    ports:
+      - "3306:3306"
     volumes:
       - orders_mysql_data:/var/lib/mysql
-    ports:
-      - '3306:3306'
     networks:
       - orders-net
 
   phpmyadmin:
     image: phpmyadmin:latest
-    restart: always
-    ports:
-      - "8088:80"
+    container_name: phpmyadmin-orders
     environment:
       PMA_HOST: mysql
       PMA_PORT: 3306
-      PMA_USER: root
-      PMA_PASSWORD: "1234"
+    ports:
+      - "8089:80"
     depends_on:
       - mysql
     networks:
@@ -38,6 +43,9 @@ services:
 
 volumes:
   orders_mysql_data:
+  axon_data_v2:
+  axon_events_v2:
+  axon_config_v2:
 
 networks:
   orders-net:
